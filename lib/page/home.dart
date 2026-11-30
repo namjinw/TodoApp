@@ -45,7 +45,7 @@ class _HomePageState extends State<HomePage> {
     checkToday();
 
     WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
-      titleSize = (sizew(context) * 0.1).clamp(30, 32);
+      titleSize = (sizew(context) * 0.8).clamp(28, 30);
       subTitleSize = (sizew(context) * 0.08).clamp(22, 36);
       dateSellTextSize = (sizew(context) * 0.04).clamp(14, 16);
       textSize = (sizew(context) * 0.02).clamp(10, 14);
@@ -280,10 +280,13 @@ class _HomePageState extends State<HomePage> {
         today.day == date.day;
 
     return GestureDetector(
-      onTap: () => showDialog(
-        context: context,
-        builder: (context) => DayListDialog(date: date),
-      ),
+      onTap: () {
+        if (dayTodos.isEmpty) return;
+        showDialog(
+          context: context,
+          builder: (context) => DayListDialog(date: date),
+        );
+      },
       child: Container(
         padding: .only(left: sizew(context) * 0.015, top: sizew(context) * 0.004),
         decoration: BoxDecoration(

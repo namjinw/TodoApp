@@ -1,9 +1,11 @@
 package com.example.dart_my
 
 import android.Manifest
+import android.content.Context
 import android.content.Intent
 import android.os.Build
 import android.util.Log
+import android.widget.Toast
 import androidx.core.content.ContextCompat
 import com.example.dart_my.model.TodoModel
 import com.example.dart_my.service.EveryService
@@ -21,15 +23,21 @@ class MainActivity : FlutterActivity() {
             flutterEngine.dartExecutor.binaryMessenger, "kotlin"
         ).setMethodCallHandler { call, result ->
             when (call.method) {
+                "toast" -> {
+                    val text = call.argument<String>("text")!!
+                    showToast(text)
+                    result.success(null)
+                }
                 "save" -> {
                     val text = call.argument<String>("text")!!
+                    result.success(null)
                 }
                 // 오늘의 할일 Flutter에서 받아야함
                 // 제목-할일
                 "start-service" -> {
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                         if (Util.checkPermission(this, Manifest.permission.POST_NOTIFICATIONS)) {
-                            Util.showToast(this, "알림 권한을 허용해주세요.")
+                            showToast("알림 권한을 허용해주세요.")
                             Util.requestPermission(
                                 this,
                                 arrayOf(Manifest.permission.POST_NOTIFICATIONS)
@@ -42,7 +50,7 @@ class MainActivity : FlutterActivity() {
                     val list = call.argument<List<Map<String, Any>>>("todos") ?: emptyList()
                     val todos = list.map { TodoModel.parseTodo(it) }
 
-                    val intent: Intent = Intent(this, EveryService::class.java)
+                    val intent = Intent(this, EveryService::class.java)
 
                     val title: String =
                         if (todos.isEmpty()) "오늘의 할일은 없어요" else "오늘의 할일 ${todos.size}개"
@@ -61,7 +69,6 @@ class MainActivity : FlutterActivity() {
                         putExtra("content", content)
                     }
 
-                    Util.showToast(this, "포그라운드 서비스를 시작하겠습니다.")
                     ContextCompat.startForegroundService(this, intent)
 
                     result.success(null)
@@ -69,7 +76,6 @@ class MainActivity : FlutterActivity() {
 
                 "stop-service" -> {
                     val intent = Intent(this, EveryService::class.java)
-                    Util.showToast(this, "포그라운드 서비스를 종료하겠습니다.")
                     stopService(intent)
                 }
 
@@ -84,6 +90,10 @@ class MainActivity : FlutterActivity() {
 
             }
         }
+    }
+
+    fun showToast(text: String) {
+        Toast.makeText(this, text, Toast.LENGTH_SHORT).show()
     }
 
 

@@ -75,8 +75,6 @@ class _WritePageState extends State<WritePage> {
     onTap: () async {
       if (key.currentState!.validate()) {
         final status = await statusForeground();
-        print(status);
-        if (status) startForground();
         await ToDoController.addElement(
           ToDo(
             id: DateTime.now().microsecondsSinceEpoch,
@@ -88,6 +86,11 @@ class _WritePageState extends State<WritePage> {
             createdAt: DateTime.now(),
           ),
         );
+        print(status);
+        if (status) {
+          await stopForground();
+          await startForground();
+        };
         Navigator.pop(context);
         snack(context, '할일이 등록 되었습니다!', Icons.celebration_outlined);
       }

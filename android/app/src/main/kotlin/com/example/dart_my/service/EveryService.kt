@@ -1,5 +1,6 @@
 package com.example.dart_my.service
 
+import android.app.PendingIntent
 import android.app.Service
 import android.content.Intent
 import android.os.Build
@@ -20,9 +21,20 @@ class EveryService : Service() {
 
             Log.d("foreground-service", "서비스 시작")
             Util.isActiveService = true
+
+            // MainActivity에서 받은 intent를 통해 서비스 재호출
+            val pendingIntent = PendingIntent.getService(
+                this,
+                1,
+                intent,
+                // 내용 변경 금지 or 기존 것 갱신
+                PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
+            )
+            // setDeleteIntent: 사용자가 알림을 지웠을 때 실행할 PendingIntent 등록하는 함수
             startForeground(
                 9999,
-                notificationHelper.createNotification(title, content).build()
+                notificationHelper.createNotification(title, content).setDeleteIntent(pendingIntent)
+                    .build()
             )
         }
 

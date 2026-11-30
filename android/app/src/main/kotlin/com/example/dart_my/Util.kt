@@ -27,9 +27,4 @@ object Util {
             context, permissions
         ) != PackageManager.PERMISSION_GRANTED
     } else true
-
-    // 토스트 띄우는 함수
-    fun showToast(context: Context, text: String) {
-        Toast.makeText(context, text, Toast.LENGTH_SHORT).show()
-    }
 }

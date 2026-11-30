@@ -29,7 +29,7 @@ class NotificationHelper(private val context: Context) {
     // 알림 객체 생성
     fun createNotification(title: String, content: String): NotificationCompat.Builder {
         return NotificationCompat.Builder(context, NotificationId)
-            .setSmallIcon(R.drawable.launch_background)
+            .setSmallIcon(R.drawable.ic_stat_name)
             .setContentTitle(title)
             .setStyle(NotificationCompat.BigTextStyle().bigText(content))
             .setPriority(NotificationCompat.PRIORITY_DEFAULT)
