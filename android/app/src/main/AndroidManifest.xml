@@ -1,17 +1,18 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
 
     <application
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher"
         android:label="할 일">
-        <receiver android:name=".receiver.WriteReceiver" android:enabled="true" android:exported="true" >
-            <intent-filter >
-                <action android:name="com.example.dart_my.ACTION_REGISTER_TODO" />
-            </intent-filter>
-        </receiver>
+        <receiver
+            android:name=".receiver.RefreshReceiver"
+            android:exported="false" />
         <service
             android:name=".service.EveryService"
             android:exported="false"

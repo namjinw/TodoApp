@@ -1,6 +1,7 @@
 import 'package:dart_my/controller/to_do_controller.dart';
 import 'package:dart_my/core/storage.dart';
 import 'package:dart_my/page/home.dart';
+import 'package:dart_my/util/native.dart';
 import 'package:dart_my/util/util.dart';
 import 'package:flutter/material.dart';
 
@@ -9,6 +10,7 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   await StorageCore.init();
+  await refreshForeground();
 
   runApp(const MyApp());
 }

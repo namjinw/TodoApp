@@ -7,13 +7,17 @@ import android.os.Build
 import android.util.Log
 import android.widget.Toast
 import androidx.core.content.ContextCompat
+import com.example.dart_my.helper.AlarmHelper
 import com.example.dart_my.model.TodoModel
+import com.example.dart_my.receiver.RefreshReceiver
 import com.example.dart_my.service.EveryService
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
 
 class MainActivity : FlutterActivity() {
+    private val alarmHelper: AlarmHelper = AlarmHelper(this)
+
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
@@ -70,6 +74,8 @@ class MainActivity : FlutterActivity() {
                     }
 
                     ContextCompat.startForegroundService(this, intent)
+                    val p = alarmHelper.pending(0, Intent(context, RefreshReceiver::class.java))
+                    alarmHelper.tomorrowRefresh(p)
 
                     result.success(null)
                 }
@@ -77,6 +83,9 @@ class MainActivity : FlutterActivity() {
                 "stop-service" -> {
                     val intent = Intent(this, EveryService::class.java)
                     stopService(intent)
+                    val p = Intent(context, RefreshReceiver::class.java)
+                    alarmHelper.cancel(0, p)
+                    result.success(null)
                 }
 
                 "status-service" -> {
@@ -86,6 +95,7 @@ class MainActivity : FlutterActivity() {
                 "notification" -> {
                     val title = call.argument<String>("text")!!
                     val content = call.argument<String>("text")!!
+                    result.success(null)
                 }
 
             }

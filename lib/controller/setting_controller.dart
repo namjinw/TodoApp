@@ -24,6 +24,8 @@ class SettingController {
   );
 
   static Future<void> getOptions() async {
+    options.value[0].isActive = await statusForeground();
+    await saveOptions();
     final list = StorageCore.loadJson(
       StorageCore.prefs.getString('options'),
           (e) => Option.fromJson(e),
